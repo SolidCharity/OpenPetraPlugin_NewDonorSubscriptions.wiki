@@ -20,7 +20,7 @@ Get recent new subscriptions
 
 ```
 SELECT p_partner.p_partner_short_name_c AS DonorShortName, 
-       p_subscription.p_start_date_d AS DateOfSubscriptionStart, 
+       p_subscription.p_start_date_d AS DateOfSubscriptionStart
 FROM p_subscription, p_partner
 WHERE p_partner.p_partner_key_n = p_subscription.p_partner_key_n
 AND p_subscription.p_publication_code_c = 'OMN'
