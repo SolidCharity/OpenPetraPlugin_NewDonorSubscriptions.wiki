@@ -29,6 +29,8 @@ AND p_subscription.p_reason_subs_given_code_c = 'DONATION'
 AND p_subscription.p_start_date_d >= '2016-05-01'
 AND p_subscription.p_start_date_d <= '2016-08-01';
 
+Get first donation of new subscribers
+==
 SELECT a_gift.*, 
        p_partner.p_partner_short_name_c AS DonorShortName, 
        RecipientPartner.p_partner_short_name_c AS RecipientDescription,
@@ -43,5 +45,14 @@ AND p_subscription.p_publication_code_c = 'OMN'
 AND p_subscription.p_subscription_status_c = 'PERMANENT'
 AND p_subscription.p_reason_subs_given_code_c = 'DONATION'
 AND p_subscription.p_start_date_d >= '2016-05-01'
-AND p_subscription.p_start_date_d <= '2016-08-01';
+AND p_subscription.p_start_date_d <= '2016-08-01'
+AND a_gift_batch.a_ledger_number_i = a_gift.a_ledger_number_i
+AND a_gift_batch.a_batch_number_i = a_gift.a_batch_number_i
+AND a_gift_detail.a_ledger_number_i = a_gift.a_ledger_number_i
+AND a_gift_detail.a_batch_number_i = a_gift.a_batch_number_i
+AND a_gift_detail.a_gift_transaction_number_i = a_gift.a_gift_transaction_number_i
+-- only use the first gift detail
+AND a_gift_detail.a_detail_number_i = 1
+AND a_gift_detail.p_recipient_key_n = RecipientPartner.p_partner_key_n
+AND a_gift_batch.a_batch_status_c <> 'Cancelled';
 ```
