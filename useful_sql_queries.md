@@ -1,4 +1,5 @@
-== get recent contact history for new donors ==
+get recent contact history for new donors
+==
 
 ```
 select s_contact_date_d, p_contact_code_c, p_mailing_code_c, p_partner_contact_attribute.p_contact_attribute_code_c, 
