@@ -19,6 +19,16 @@ Get recent new subscriptions
 ==
 
 ```
+SELECT p_partner.p_partner_short_name_c AS DonorShortName, 
+       p_subscription.p_start_date_d AS DateOfSubscriptionStart, 
+FROM p_subscription, p_partner
+WHERE p_partner.p_partner_key_n = p_subscription.p_partner_key_n
+AND p_subscription.p_publication_code_c = 'OMN'
+AND p_subscription.p_subscription_status_c = 'PERMANENT'
+AND p_subscription.p_reason_subs_given_code_c = 'DONATION'
+AND p_subscription.p_start_date_d >= '2016-05-01'
+AND p_subscription.p_start_date_d <= '2016-08-01';
+
 SELECT a_gift.*, 
        p_partner.p_partner_short_name_c AS DonorShortName, 
        RecipientPartner.p_partner_short_name_c AS RecipientDescription,
@@ -28,10 +38,10 @@ SELECT a_gift.*,
        a_gift_detail.a_motivation_detail_code_c AS MotivationDetailCode
 FROM p_subscription, p_partner, p_partner AS RecipientPartner, a_gift_batch, a_gift, a_gift_detail
 WHERE p_partner.p_partner_key_n = p_subscription.p_partner_key_n
+AND a_gift.p_donor_key_n = p_subscription.p_partner_key_n
 AND p_subscription.p_publication_code_c = 'OMN'
 AND p_subscription.p_subscription_status_c = 'PERMANENT'
 AND p_subscription.p_reason_subs_given_code_c = 'DONATION'
 AND p_subscription.p_start_date_d >= '2016-05-01'
-AND p_subscription.p_start_date_d <= '2016-08-01'
-AND a_gift.p_donor_key_n = p_subscription.p_partner_key_n;
+AND p_subscription.p_start_date_d <= '2016-08-01';
 ```
