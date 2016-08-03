@@ -37,7 +37,7 @@ Get first donation of new subscribers
 SELECT p_partner.p_partner_short_name_c AS DonorShortName, 
        p_subscription.p_start_date_d AS DateOfSubscriptionStart,
        a_gift_batch.a_gl_effective_date_d AS DateOfFirstGift
-FROM p_subscription, p_partner, p_partner AS RecipientPartner, a_gift_batch, a_gift, a_gift_detail
+FROM p_subscription, p_partner, a_gift_batch, a_gift, a_gift_detail
 WHERE p_partner.p_partner_key_n = p_subscription.p_partner_key_n
 AND a_gift.p_donor_key_n = p_subscription.p_partner_key_n
 AND p_subscription.p_publication_code_c = 'OMN'
@@ -52,6 +52,5 @@ AND a_gift_detail.a_batch_number_i = a_gift.a_batch_number_i
 AND a_gift_detail.a_gift_transaction_number_i = a_gift.a_gift_transaction_number_i
 -- only use the first gift detail
 AND a_gift_detail.a_detail_number_i = 1
-AND a_gift_detail.p_recipient_key_n = RecipientPartner.p_partner_key_n
 AND a_gift_batch.a_batch_status_c <> 'Cancelled';
 ```
